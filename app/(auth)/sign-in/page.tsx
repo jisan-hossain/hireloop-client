@@ -1,13 +1,34 @@
 "use client"
 
+import { authClient } from "@/lib/auth-client"
 import Link from "next/link"
+import { useRouter } from "next/navigation" // ১. সাইন-ইন সফল হলে অন্য পেজে পাঠানোর জন্য যুক্ত করা হয়েছে
 
 export default function SignInPage() {
+  const router = useRouter() // ২. রাউটার চালু করা হয়েছে
+
   // Form submit হলে সব input এর value একসাথে পাওয়া যায়
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const data = Object.fromEntries(new FormData(e.currentTarget))
     console.log("Sign in data:", data)
+
+    const { data: signInData, error } = await authClient.signIn.email({
+      email: String(data.email), // ৩. এখানে শেষে কমা (,) দেওয়া ছিল না, তাই এরর হচ্ছিল
+      password: String(data.password),
+      rememberMe: true,
+      callbackURL: "/",
+    })
+
+    // ৪. ভুল ইমেইল বা পাসওয়ার্ড দিলে এখানে এরর ধরবে
+    if (error) {
+      console.error("Sign in failed:", error.message)
+      return // এরর হলে নিচের কোড আর চলবে না
+    }
+
+    // ৫. সাইন-ইন সফল হলে কনসোলে দেখাবে এবং হোমপেজে নিয়ে যাবে
+    console.log("Sign in success:", signInData)
+    router.push("/")
   }
 
   return (
@@ -25,7 +46,7 @@ export default function SignInPage() {
               name="email"
               type="email"
               required
-              placeholder="you@example.com"
+              placeholder="Your Email"
               className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-border focus:outline-none"
             />
           </label>
@@ -36,7 +57,7 @@ export default function SignInPage() {
               name="password"
               type="password"
               required
-              placeholder="••••••••"
+              placeholder="Password"
               className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-border focus:outline-none"
             />
           </label>
