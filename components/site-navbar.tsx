@@ -8,6 +8,7 @@ import { Menu, X } from "lucide-react"
 import logo from "@/app/images/logo.png"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 // The public links shown on every page.
 // Add a new page here and it shows up on desktop and mobile automatically.
@@ -47,6 +48,7 @@ export function SiteNavbar() {
 
         {/* Desktop actions */}
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           <span className="h-5 w-px bg-border" />
           <Link
             href="/sign-in"
@@ -95,6 +97,11 @@ export function SiteNavbar() {
         ))}
 
         <span className="my-2 h-px bg-border" />
+
+        <div className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-muted-foreground">
+          Dark mode
+          <ThemeToggle />
+        </div>
 
         <Link
           href="/sign-in"

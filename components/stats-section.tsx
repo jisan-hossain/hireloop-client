@@ -12,7 +12,7 @@ const stats = [
 
 export function StatsSection() {
   return (
-    <section className="relative overflow-hidden bg-[#06070c] px-4 pt-12 pb-24 text-white">
+    <section className="relative overflow-hidden bg-background px-4 pt-12 pb-24 text-foreground">
       {/* গ্লোব ইমেজ + হালকা নীল গ্লো */}
       <Image
         src={globe}
@@ -22,11 +22,11 @@ export function StatsSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 left-1/2 h-[280px] w-[760px] -translate-x-1/2 rounded-full bg-indigo-600/25 blur-3xl"
+        className="pointer-events-none absolute top-1/3 left-1/2 h-[280px] w-[760px] -translate-x-1/2 rounded-full bg-brand/25 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-6xl">
-        <p className="mx-auto max-w-2xl text-center text-2xl leading-snug font-light text-balance text-slate-200 sm:text-3xl">
+        <p className="mx-auto max-w-2xl text-center text-2xl leading-snug font-light text-balance text-foreground/90 sm:text-3xl">
           Assisting over 15,000 job seekers find their dream positions.
         </p>
 
@@ -34,12 +34,12 @@ export function StatsSection() {
           {stats.map(({ icon: Icon, value, label }) => (
             <div
               key={label}
-              className="flex h-48 flex-col justify-between rounded-2xl border border-white/10 bg-[#12131a]/80 p-6 backdrop-blur"
+              className="flex h-48 flex-col justify-between rounded-2xl border border-border bg-card/80 p-6 backdrop-blur"
             >
-              <Icon className="h-5 w-5 text-slate-300" />
+              <Icon className="h-5 w-5 text-foreground/80" />
               <div>
                 <p className="text-5xl font-semibold tracking-tight">{value}</p>
-                <p className="mt-2 text-sm text-slate-400">{label}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{label}</p>
               </div>
             </div>
           ))}

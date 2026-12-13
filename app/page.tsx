@@ -4,7 +4,7 @@ import { StatsSection } from "@/components/stats-section"
 
 export default function Page() {
   return (
-    <div className="bg-[#06070c]">
+    <div className="bg-background">
       <Hero />
       <StatsSection />
 
